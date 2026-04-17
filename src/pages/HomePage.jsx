@@ -1,20 +1,24 @@
 import ProductCard from "../components/ProductCard";
+import { useEffect, useState } from "react";
 
-const starterProducts = [
-  {
-    id: "starter-1",
-    title: "Starter Product",
-    price: 0,
-    image: "",
-  },
-];
+const URL = import.meta.env.VITE_SUPABASE_URL;
+const APIKEY = import.meta.env.VITE_SUPABASE_APIKEY;
 
 export default function HomePage() {
-  // TODO (Trin 1): Gem env-værdier i variabler, fx:
-  // const URL = import.meta.env.VITE_SUPABASE_URL;
-  // const APIKEY = import.meta.env.VITE_SUPABASE_APIKEY;
-  // TODO (Trin 2): Implementer GET i HomePage med useEffect/useState og fetch.
-  const products = starterProducts;
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    async function loadProducts() {
+      const response = await fetch(URL, {
+        headers: {
+          apikey: APIKEY,
+        },
+      });
+      const data = await response.json();
+      setProducts(data);
+    }
+    loadProducts();
+  }, []);
 
   return (
     <main className="app">
