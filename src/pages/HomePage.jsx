@@ -27,7 +27,7 @@ export default function HomePage() {
         TODO: Implement GET products with fetch and replace starter data.
       </p>
       <section className="product-list">
-        {products.map((product) => (
+        {products.map(product => (
           <ProductCard key={product.id} product={product} />
         ))}
       </section>

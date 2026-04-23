@@ -37,6 +37,10 @@ export default function UpdatePage() {
     loadProduct();
   }, [id]);
 
+if (!product) 
+    return 
+      <p className="status-msg">Loading...</p>
+
   return (
     <main className="app">
       <h1 className="page-title">Update Product</h1>
